@@ -1,0 +1,31 @@
+body {
+    font-family: Arial;
+}
+
+#sidebar {
+    width: 250px;
+    min-height: 100vh;
+}
+
+.submenu {
+    display: none;
+    list-style: none;
+    padding-left: 20px;
+}
+
+.submenu li {
+    margin: 5px 0;
+}
+
+.nav-link {
+    cursor: pointer;
+}
+
+.page {
+    animation: fade 0.3s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}

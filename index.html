@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRUD Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="bg-dark text-white p-3">
+        <h4 class="text-center">Thorn Sophan</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showPage('dashboard')">Dashboard</a></li>
+            
+            <li class="nav-item">
+                <a href="#" class="nav-link text-white" onclick="toggleMenu()">Products ▼</a>
+                <ul id="productMenu" class="submenu">
+                    <li><a href="#" onclick="showPage('add')" class="text-white">Add Product</a></li>
+                    <li><a href="#" onclick="showPage('list')" class="text-white">List Products</a></li>
+                </ul>
+            </li>
+
+            <!-- <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showPage('category')">Categories</a></li> -->
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showPage('order')">Orders</a></li>
+            <li class="nav-item"><a href="#" class="nav-link text-white" onclick="showPage('user')">Users</a></li>
+            
+        </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="p-4 w-100">
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="page">
+            <h3>Dashboard</h3>
+            <div class="row">
+                <div class="col-md-3"><div class="card bg-primary text-white p-3">Products: <span id="totalProducts">0</span></div></div>
+                <div class="col-md-3"><div class="card bg-success text-white p-3">Orders: <span id="totalOrders">0</span></div></div>
+                <div class="col-md-3"><div class="card bg-warning text-white p-3">Categories: <span id="totalCategories">0</span></div></div>
+                <div class="col-md-3"><div class="card bg-danger text-white p-3">Users: <span id="totalUsers">0</span></div></div>
+            </div>
+        </div>
+
+        <!-- Add Product -->
+        <div id="add" class="page d-none">
+            <h3>Add Product</h3>
+            <input type="text" id="name" class="form-control mb-2" placeholder="Product Name">
+            <input type="number" id="price" class="form-control mb-2" placeholder="Price">
+            <input type="number" id="qty" class="form-control mb-2" placeholder="Quantity">
+            <input type="text" id="category" class="form-control mb-2" placeholder="Category">
+            <textarea id="desc" class="form-control mb-2" placeholder="Description"></textarea>
+            <button class="btn btn-primary" onclick="addProduct()">Save</button>
+        </div>
+
+        <!-- List Products -->
+        <div id="list" class="page d-none">
+            <h3>List Products</h3>
+
+            <input type="text" id="search" class="form-control mb-3" placeholder="Search..." onkeyup="searchProduct()">
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>#</th><th>Name</th><th>Price</th><th>Qty</th><th>Category</th><th>Description</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableData"></tbody>
+            </table>
+        </div>
+        <!-- Categories Page -->
+        <div id="category" class="page d-none">
+            <h3>Categories</h3>
+            <select id="category" class="form-control mb-2">
+                <option value="">Select Category</option>
+            </select>
+            <button onclick="addCategory()" class="btn btn-primary">Save</button>
+            <table class="table mt-3">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="categoryTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Orders -->
+        <div id="order" class="page d-none">
+            <h3>Orders</h3>
+            <input type="text" id="orderName" class="form-control mb-2" placeholder="Order Name">
+            <input type="number" id="orderQty" class="form-control mb-2" placeholder="Quantity">
+            <input type="text" id="orderProduct" class="form-control mb-2" placeholder="Product">
+            <button class="btn btn-primary mb-3" onclick="addOrder()">Save</button>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr><th>#</th><th>Name</th><th>Qty</th><th>Product</th><th>Action</th></tr>
+                </thead>
+                <tbody id="orderTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Users -->
+        <div id="user" class="page d-none">
+            <h3>Users</h3>
+            <input type="text" id="userName" class="form-control mb-2" placeholder="Name">
+            <input type="email" id="userEmail" class="form-control mb-2" placeholder="Email">
+            <button class="btn btn-primary mb-3" onclick="addUser()">Save</button>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr><th>#</th><th>Name</th><th>Email</th><th>Action</th></tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
